@@ -11,6 +11,7 @@ let laatsteConfig: {
   revision?: number;
   cookie?: { domain?: string };
   categories: Record<string, { services?: Record<string, { cookies?: WisCookie[] }> }>;
+  language?: { default?: string; autoDetect?: string };
 } | null = null;
 let showPreferencesGooit = false;
 mock.module("vanilla-cookieconsent", () => ({
@@ -268,5 +269,13 @@ describe("bannerbereik (v0.4.5)", () => {
       if (hadLocation) g.location = vorigeLocation;
       else delete g.location;
     }
+  });
+});
+
+describe("taal van de banner", () => {
+  test("volgt de taal van de pagina, niet die van de browser (Engelse banner op een Nederlandse pagina)", async () => {
+    await runConsent({ onConsentChange: () => {} });
+    expect(laatsteConfig?.language?.autoDetect).toBe("document");
+    expect(laatsteConfig?.language?.default).toBe("nl");
   });
 });
