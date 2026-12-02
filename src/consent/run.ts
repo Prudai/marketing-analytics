@@ -213,7 +213,9 @@ export async function runConsent(options: RunConsentOptions): Promise<void> {
     onChange: applyCurrent,
     language: {
       default: "nl",
-      autoDetect: "browser",
+      // De taal van de pagina (<html lang>), niet die van de browser: op een Nederlandse pagina stond
+      // de banner bij een Engelstalige browser in het Engels (revamp-kritiek 02-12-2026, punt 4).
+      autoDetect: "document",
       translations: {
         nl: {
           consentModal: {
