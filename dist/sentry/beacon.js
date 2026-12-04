@@ -16,7 +16,7 @@
  * - Geen geparste stacktrace, geen breadcrumbs, geen sessie. Elk event krijgt de tag
  *   `via: noodroute` zodat het in GlitchTip te herkennen is, en groepeert apart van SDK-events.
  */
-export const BEACON_VERSIE = "0.4.8";
+export const BEACON_VERSIE = "0.4.9";
 // Eén envelope per fout en `keepalive` laat samen maximaal 64 KB in vlucht toe: 10 x ~3 KB past ruim.
 export const MAX_WAARDE = 500;
 export const MAX_URL = 500;

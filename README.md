@@ -168,7 +168,7 @@ React footer that renders later or remounts on a route change never gets it.
 
 - **Nothing Google loads before consent.** No `gtag.js`, no `dataLayer`, no `window.gtag`,
   so no cookieless pings either. `initAnalytics` only remembers the tag ids.
-- vanilla-cookieconsent shows an AVG-compliant banner (NL/EN, auto-detects).
+- vanilla-cookieconsent shows an AVG-compliant banner (NL/EN, follows the language of the page, `<html lang>`, not the browser).
 - **Withdrawal clears the cookies on the parent domain too (v0.4.3).** gtag writes `_ga*` and
   `_gcl_*` on the registrable domain (`.prudai.com`), also when the visitor is on a subdomain such
   as leo.prudai.com. Without an explicit `domain` the library only erased on `location.hostname`,

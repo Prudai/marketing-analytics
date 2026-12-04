@@ -11,6 +11,7 @@ let laatsteConfig: {
   revision?: number;
   cookie?: { domain?: string };
   categories: Record<string, { services?: Record<string, { cookies?: WisCookie[] }> }>;
+  language?: { default: string; autoDetect?: string; translations: Record<string, unknown> };
 } | null = null;
 let showPreferencesGooit = false;
 mock.module("vanilla-cookieconsent", () => ({
@@ -268,5 +269,15 @@ describe("bannerbereik (v0.4.5)", () => {
       if (hadLocation) g.location = vorigeLocation;
       else delete g.location;
     }
+  });
+});
+
+describe("taal van de cookiebanner (CATO fa85ed0a en e14eb993)", () => {
+  test("volgt de taal van de pagina, niet die van de browser", async () => {
+    // Een Engelse browser op een Nederlandse site kreeg een Engelse banner.
+    await runConsent({ onConsentChange: () => {} });
+    expect(laatsteConfig?.language?.autoDetect).toBe("document");
+    expect(laatsteConfig?.language?.default).toBe("nl");
+    expect(Object.keys(laatsteConfig?.language?.translations ?? {}).sort()).toEqual(["en", "nl"]);
   });
 });
