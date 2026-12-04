@@ -43,7 +43,7 @@ describe("versie", () => {
 describe("envelopeEindpunt", () => {
   test("gewone DSN", () => {
     expect(envelopeEindpunt(DSN)).toBe(
-      "https://errors.prudai.com/api/14/envelope/?sentry_key=abc123&sentry_version=7&sentry_client=prudai.marketing-analytics.beacon%2F0.4.8"
+      "https://errors.prudai.com/api/14/envelope/?sentry_key=abc123&sentry_version=7&sentry_client=prudai.marketing-analytics.beacon%2F0.4.9"
     );
   });
   test("DSN met poort en pad-voorvoegsel", () => {
