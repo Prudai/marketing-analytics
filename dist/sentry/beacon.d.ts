@@ -17,7 +17,7 @@ import type { VroegeFout } from "./init";
  * - Geen geparste stacktrace, geen breadcrumbs, geen sessie. Elk event krijgt de tag
  *   `via: noodroute` zodat het in GlitchTip te herkennen is, en groepeert apart van SDK-events.
  */
-export declare const BEACON_VERSIE = "0.4.8";
+export declare const BEACON_VERSIE = "0.4.9";
 export declare const MAX_WAARDE = 500;
 export declare const MAX_URL = 500;
 /** Foutnaam, omgeving en release: kort, anders groeit een envelope boven de keepalive-grens. */
