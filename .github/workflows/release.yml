@@ -1,0 +1,30 @@
+# Release van @prudai/marketing-analytics naar GitHub Packages (tag vX.Y.Z), met GITHUB_TOKEN: geen NPM_TOKEN, geen npmjs.
+# Alle logica staat in Prudai/.github (npm-release); hier alleen wat bij dit pakket hoort. Uitleg: README, "Releasing".
+# Publieke repo: build en test op een GitHub-hosted runner (geen fork-code op onze self-hosted runner).
+name: release
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [".github/workflows/release.yml"] # dry-run van de hele keten, publiceert niets
+permissions:
+  contents: read
+jobs:
+  release:
+    # Geen PR's van forks: die krijgen geen schrijfrechten en het hoort niet te draaien.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write # de centrale publish-job vraagt dit; voor GitHub Packages wordt het niet gebruikt
+      packages: write
+    uses: Prudai/.github/.github/workflows/npm-release.yml@0fc309e3f264f9379a24ddd3e903defc7b68b8a9
+    with:
+      package-name: "@prudai/marketing-analytics"
+      registry: github
+      build-runs-on: '["ubuntu-latest"]'
+      build-command: |
+        bun install --frozen-lockfile
+        bun run typecheck
+        bun test
+        bun run build
+      dry-run: ${{ github.event_name == 'pull_request' }}

@@ -261,3 +261,11 @@ geen cookie, geen derde partij, onafhankelijk van de cookiebanner. Een formulier
 `submit-contact-form` bewaart het in `contact_logs.herkomst` en zet een leesbare regel
 "Herkomst" in de notificatiemail en de CRM-notitie. Een nieuwe `gclid`/`utm_*` in dezelfde
 tab overschrijft de oude herkomst.
+
+## Releasing
+
+A version tag is a release (Beau 15-12-2026): `git tag v<version> <sha-on-main> && git push origin v<version>`.
+The `release` workflow (`.github/workflows/release.yml`, a thin caller of `Prudai/.github` `npm-release`) takes the version from the tag,
+refuses a tag that is not on `main` or a version that is not higher than the latest on GitHub Packages, runs typecheck, tests and the build,
+and publishes exactly that tarball to GitHub Packages with `GITHUB_TOKEN`. No npm token exists. Sites still install from the git tag as before.
+A pull request that changes `release.yml` runs the whole chain as a dry-run.
