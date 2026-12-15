@@ -17,7 +17,7 @@ jobs:
       contents: read
       id-token: write # de centrale publish-job vraagt dit; voor GitHub Packages wordt het niet gebruikt
       packages: write
-    uses: Prudai/.github/.github/workflows/npm-release.yml@7546e2720793cf6ea84268299ed2adc52878f2f7
+    uses: Prudai/.github/.github/workflows/npm-release.yml@77f7d5ac9b0bbd053e0325f0b9a2785b5b7cc951
     with:
       package-name: "@prudai/marketing-analytics"
       registry: github
