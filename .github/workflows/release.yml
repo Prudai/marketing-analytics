@@ -22,6 +22,10 @@ jobs:
       package-name: "@prudai/marketing-analytics"
       registry: github
       build-runs-on: '["ubuntu-latest"]'
+      # De versie staat ook in src/sentry/beacon.ts (een test houdt ze gelijk): de tag zet beide.
+      stamp-command: |
+        sed -i "s/^export const BEACON_VERSIE = \".*\";/export const BEACON_VERSIE = \"$VERSION\";/" src/sentry/beacon.ts
+        grep -q "export const BEACON_VERSIE = \"$VERSION\";" src/sentry/beacon.ts
       build-command: |
         bun install --frozen-lockfile
         bun run typecheck
