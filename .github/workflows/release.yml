@@ -25,7 +25,7 @@ jobs:
       # Sites installen deze repo ook vanaf de git-tag: package.json en src/sentry/beacon.ts moeten in de getagde commit al op de
       # tagversie staan (eerst bumpen, dan taggen). De workflow zet ze in de build ook op de tag, maar dat bereikt de git-installers niet.
       stamp-command: |
-        case "$VERSION" in 0.0.0-dryrun.*) exit 0 ;; esac
+        case "$VERSION" in 0.0.0-dryrun.*) sed -i "s/^export const BEACON_VERSIE = \".*\";/export const BEACON_VERSIE = \"$VERSION\";/" src/sentry/beacon.ts; exit 0 ;; esac
         test "$(git show HEAD:package.json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).version')" = "$VERSION" || { echo "::error::package.json in de getagde commit staat niet op $VERSION: eerst bumpen, dan taggen"; exit 1; }
         git show HEAD:src/sentry/beacon.ts | grep -q "export const BEACON_VERSIE = \"$VERSION\";" || { echo "::error::BEACON_VERSIE in de getagde commit staat niet op $VERSION: eerst bumpen, dan taggen"; exit 1; }
       build-command: |
