@@ -265,6 +265,7 @@ tab overschrijft de oude herkomst.
 ## Releasing
 
 A version tag is a release (Beau 15-12-2026): `git tag v<version> <sha-on-main> && git push origin v<version>`.
+Bump `package.json` and `BEACON_VERSIE` (`src/sentry/beacon.ts`) to the tag version on `main` first, then tag that commit; the workflow fails when the tagged commit does not already carry that version, because sites also install from the git tag.
 The `release` workflow (`.github/workflows/release.yml`, a thin caller of `Prudai/.github` `npm-release`) takes the version from the tag,
 refuses a tag that is not on `main` or a version that is not higher than the latest on GitHub Packages, runs typecheck, tests and the build,
 and publishes exactly that tarball to GitHub Packages with `GITHUB_TOKEN`. No npm token exists. Sites still install from the git tag as before.
