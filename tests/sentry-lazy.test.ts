@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, mock, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { BEACON_VERSIE } from "../src/sentry/beacon";
 
 // @sentry/react nagebootst: hier gaat het om wanneer en hoe het pakket Sentry start, niet om
 // Sentry zelf. Het echte gedrag in een browser (eigen chunk, banner eerst) is met Lighthouse
@@ -293,7 +294,7 @@ describe("hardening (v0.4.8)", () => {
     stuur("pagehide", {});
     expect(beacons).toHaveLength(2);
     const eerste = leesBeacon(0);
-    expect(eerste.url).toBe("https://errors.example.test/api/1/envelope/?sentry_key=key&sentry_version=7&sentry_client=prudai.marketing-analytics.beacon%2F0.4.9");
+    expect(eerste.url).toBe(`https://errors.example.test/api/1/envelope/?sentry_key=key&sentry_version=7&sentry_client=prudai.marketing-analytics.beacon%2F${encodeURIComponent(BEACON_VERSIE)}`);
     // Geen cookies (de DSN-host zit op hetzelfde registreerbare domein), overleeft het sluiten van de pagina, geen preflight.
     expect(eerste.init).toMatchObject({ method: "POST", keepalive: true, credentials: "omit", headers: { "content-type": "text/plain;charset=UTF-8" } });
     expect(eerste.itemkop).toEqual({ type: "event" });
