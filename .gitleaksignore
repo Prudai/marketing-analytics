@@ -1,0 +1,4 @@
+# Nagelopen testdata/placeholders (alarm #3009, CATO b5cfc0ff, 19-12-2026). Vingerafdruk per historische vondst; geen waarden.
+81d7cce9a26040d7b07e0f4e487caf6c45bcc2f2:dist/consent/storage.js:generic-api-key:1
+d7dbe284a582e1ac8d84311d4019c98f2f16ff56:dist/index.js:generic-api-key:2
+e7305a1fe91ab81196118a17590f538f197b3388:src/consent/storage.ts:generic-api-key:3
